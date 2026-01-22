@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edumathon</title>
+    <meta name="description" content="Free Web tutorials">
+    <meta name="keywords" content="HTML, CSS, JavaScript">
+    <meta name="author" content="Kashish Rajput">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="icon" href="image/Edumathon Favicon.png" type="image/x-icon">
+
+    <style>
+        /* this is css of subject div  */
+
+
+
+
+        .service_subject {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            width: 95%;
+            margin: auto;
+        }
+
+        .service-card_subject {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 300px;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            background-image: url("image/maind.png");
+            object-fit: cover;
+        }
+
+        .service-card_subject:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .SubjectDivHeading {
+            color: #1e3c72;
+        }
+
+
+        .class-btn_subject {
+            background-color: transparent;
+            border: 1px solid #1e3c72;
+            border-radius: 20px;
+            width: 100px;
+            height: 35px;
+            cursor: pointer;
+            font-size: 20px;
+            color: #1e3c72;
+            transition: background 0.3s, color 0.3s;
+            outline: none;
+
+        }
+
+        .classes_subject {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+
+        }
+
+        /* this is exam div  */
+
+        .scroll-container {
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            padding: 20px 0;
+        }
+
+        /* Scroll buttons */
+        .scroll-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .scroll-button.left {
+            left: 10px;
+        }
+
+        .scroll-button.right {
+            right: 10px;
+        }
+
+        /* Services container */
+        .services-wrapper {
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        .services {
+            display: flex;
+            gap: 10px;
+            scroll-behavior: smooth;
+            width: fit-content;
+        }
+
+        .service-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            text-align: center;
+            width: 300px;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0 10px;
+            background-image: url('image/maind.png');
+        }
+
+        .service-card img {
+            width: 130px;
+            height: 130px;
+            margin-bottom: 10px;
+            border-radius: 50%;
+        }
+
+        .service-card h3 {
+            margin: 10px 0;
+            font-size: 1.5em;
+            color: #333;
+        }
+
+        .service-card p {
+            font-size: 1em;
+            color: #777;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .service-card {
+                width: 200px;
+                height: 200px;
+            }
+
+            .scroll-button {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+        }
+
+
+
+
+        /* Heading CSS in index page  */
+        .headingIndex {
+            width: 95%;
+            margin: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: url('image/13295122_5139578.jpg');
+            background-size: cover;
+            border-radius: 50px;
+
+
+        }
+
+        .headingIndex h2 {
+            font-size: 36px;
+            font-weight: 700;
+            padding: 10px 30px;
+            border-radius: 50px;
+            color: #ffffff;
+
+
+
+        }
+
+
+        /* UG And PG Courses */
+
+        .scroll-container-last {
+            width: 100%;
+            padding: 20px;
+            position: relative;
+
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .scroll-wrapper {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            /* 4 divs in a row */
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .scroll-item {
+            height: 180px;
+            background-image: url('image/k.jpeg');
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1), -5px -5px 15px rgba(255, 255, 255, 0.7);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .scroll-item div h3 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1e3c72;
+        }
+
+        .scroll-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .scroll-wrapper {
+                grid-template-columns: repeat(2, 1fr);
+                /* 2 divs in a row for medium screens */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .scroll-wrapper {
+                grid-template-columns: 1fr;
+                /* 1 div in a row for small screens */
+            }
+        }
+
+        /*end subject div  */
+
+
+        /* Dropdown container */
+        .unique-dropdown {
+            width: 100%;
+            background-color: #E3F2FD;
+            color: #1A1A1A;
+            padding: 5px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Scrollable area */
+        .dropdown-wrapper {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 5px 0;
+            scrollbar-width: none;
+            /* For Firefox */
+        }
+
+        .dropdown-wrapper::-webkit-scrollbar {
+            display: none;
+            /* For Chrome, Safari, and Edge */
+        }
+
+        /* Individual item */
+        .dropdown-item {
+            display: flex;
+            margin: 0 10px;
+            padding: 5px 20px;
+            background-color: #b5ddfa;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            width: 100%;
+        }
+
+        .dropdown-item:hover {
+            transform: scale(1.1);
+            background-color: #2173C4;
+            color: #ffffff;
+        }
+
+        /* Arrow buttons */
+        .arrow-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #2B64A2;
+            border: none;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 0px 5px;
+            border-radius: 50%;
+            z-index: 10;
+            transition: background-color 0.3s ease;
+        }
+
+        .arrow-btn:hover {
+            background-color: #2173C4;
+        }
+
+        .arrow-left {
+            left: 10px;
+        }
+
+        .arrow-right {
+            right: 10px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .dropdown-item {
+                font-size: 14px;
+                padding: 8px 15px;
+                margin: 0 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Start  -->
+    <header class="header">
+        <!-- Logo Section -->
+        <div class="logo">
+
+            <img src="image/500-200 - png.png" alt="Edumathon Logo Image " class="FullLogoImage">
+        </div>
+
+        <!-- Search Bar Section -->
+        <div class="search-container">
+            <input type="text" placeholder="Search Courses, Articles...">
+            <button>Search</button>
+        </div>
+
+        <!-- Auth Buttons and Profile Icon Section -->
+        <div class="auth-buttons">
+            <a href="login.html" onclick="openPopupLogin()">Login</a>
+            <a href="signup.html" onclick="openPopupSignup()">Sign Up</a>
+            <div class="profile-icon">
+                <img src="image/1.jpg" alt="Profile">
+
+
+
+
+            </div>
+        </div>
+        <!-- Hamburger Menu (Only on Mobile) -->
+        <div class="hamburger" onclick="toggleSidebar()">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </header>
+    <!-- Header End  -->
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="close-btn" onclick="toggleSidebar()">×</div>
+        <br><br>
+        <div><img src="image/500-200 - png.png" alt="Edumathon Logo Image " class="FullLogoImage"
+                style="width: 200px; border-bottom:1px solid #FFFFFF ;"></div>
+
+        <a href="login.html" onclick="openPopupLogin()">Login</a>
+        <a href="signup.html" onclick="openPopupSignup()">SignUp</a>
+        <a href="profile.html">Profile</a>
+    </div>
+
+
+
+    <!-- Login Popup container -->
+    <div class="popup-container" id="popupContainerLogin">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="form-content">
+                    <h2 style="font-weight: 700; text-align: center;padding: 20px ;width: 100%;">Login Account <span
+                            style="font-weight: 800;">Edumathon</span></h2>
+                    <form>
+                        <div class="input-box">
+                            <input type="email" placeholder="E-mail" required>
+                        </div>
+                        <div class="input-box">
+                            <input type="password" placeholder="Password" required>
+                        </div>
+                        <div class="actions">
+                            <label>
+                                <input type="checkbox"> Remember me
+                            </label>
+                            <a href="reset-passward.html">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="login-button">Sign In</button>
+                    </form>
+                    <p style="margin-top: 8px;">Don't have an account? <a href="login.html"
+                            style="font-weight: 700;">Create</a></p>
+                    <div><span class="close-btn1" onclick="closePopupLogin()">×</span></div>
+
+                </div>
+                <div class="welcome-content">
+                    <div><span class="close-btn" onclick="closePopupLogin()">×</span></div>
+
+                    <h2>Welcome Back!</h2>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                    <br>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Signup Popup container -->
+    <div class="popup-container" id="popupContainerSignup">
+        <div class="signup-container">
+            <div class="form-content">
+                <!-- Close button positioned at the top-left of the header -->
+
+                <h2 style="font-weight: 700; text-align: center;padding: 20px ;width: 100%;">Create Account <span
+                        style="font-weight: 800;">Edumathon</span></h2>
+                <!-- <p>Fill the details below to sign up</p> -->
+                <form>
+                    <!-- Name field -->
+                    <div class="input-box">
+                        <input type="text" placeholder="Full Name" required>
+                    </div>
+
+                    <!-- Email field -->
+                    <div class="input-box">
+                        <input type="email" placeholder="E-mail" required>
+                    </div>
+
+                    <!-- Phone number field -->
+                    <div class="input-box">
+                        <input type="tel" placeholder="Phone Number" required>
+                    </div>
+
+                    <!-- Password field -->
+                    <div class="input-box">
+                        <input type="password" placeholder="Password" required>
+                    </div>
+
+                    <!-- Confirm Password field -->
+                    <div class="input-box">
+                        <input type="password" placeholder="Confirm Password" required>
+                    </div>
+
+                    <button type="submit" class="signup-button">Sign Up</button>
+                </form>
+                <p style="margin-top: 5px;">Already have an account? <a href="login.html"
+                        style="font-weight: 700; text-decoration: none;">Log In</a></p>
+                <span class="close-btn1" onclick="closePopupSignup()">×</span>
+
+            </div>
+
+            <!-- Welcome section -->
+            <div class="welcome-content">
+                <span class="close-btn" onclick="closePopupSignup()">×</span>
+                <h2>Welcome to Our Platform!</h2>
+                <p>Join us to get started. It's fast and easy!</p>
+            </div>
+        </div>
+    </div>
+    <!--  navbar  section -->
+
+    <div class="unique-dropdown">
+        <!-- Left Arrow -->
+        <button class="arrow-btn arrow-left" id="scrollLeft">&#10094;</button>
+
+        <!-- Scrollable Items -->
+        <div class="dropdown-wrapper" id="dropdownWrapper">
+            <div class="dropdown-item">Sub</div>
+            <div class="dropdown-item">Math</div>
+            <div class="dropdown-item">Chemistry</div>
+            <div class="dropdown-item">Physics</div>
+            <div class="dropdown-item">Biology</div>
+            <div class="dropdown-item">History</div>
+            <div class="dropdown-item">Economics</div>
+            <div class="dropdown-item">Geography</div>
+            <div class="dropdown-item">Civics</div>
+            <div class="dropdown-item">Computer Language</div>
+            <div class="dropdown-item">English Grammer</div>
+            <div class="dropdown-item">IT</div>
+            <div class="dropdown-item">GTI</div>
+            <div class="dropdown-item">Neet</div>
+            <div class="dropdown-item">JEE Main</div>
+            <div class="dropdown-item">JEE Advance</div>
+            <div class="dropdown-item">CUET</div>
+            <div class="dropdown-item">NDA</div>
+            <div class="dropdown-item">SSC</div>
+            <div class="dropdown-item"> UPSC</div>
+            <div class="dropdown-item"> RRB</div>
+        </div>
+
+        <!-- Right Arrow -->
+        <button class="arrow-btn arrow-right" id="scrollRight">&#10095;</button>
+    </div>
+
+    <script>
+        // Select elements
+        const dropdownWrapper = document.getElementById("dropdownWrapper");
+        const scrollLeftBtn = document.getElementById("scrollLeft");
+        const scrollRightBtn = document.getElementById("scrollRight");
+
+        // Scroll left function
+        scrollLeftBtn.addEventListener("click", () => {
+            dropdownWrapper.scrollBy({
+                left: -200, // Scroll left by 200px
+                behavior: "smooth" // Smooth scrolling
+            });
+        });
+
+        // Scroll right function
+        scrollRightBtn.addEventListener("click", () => {
+            dropdownWrapper.scrollBy({
+                left: 200, // Scroll right by 200px
+                behavior: "smooth" // Smooth scrolling
+            });
+        });
+    </script>
+
+    <!-- end  navbar-->
+    <!-- Main Content of the page  -->
+
+    <br>
+
+    <div class="headingIndex">
+        <h2>School Preparation</h2>
+    </div>
+    </br>
+
+    <div class="service_subject">
+        <a href="cat-page1.html" style="text-decoration: none;" target="_blank">
+            <div class="service-card_subject ">
+                <div>
+                    <h2 class="SubjectDivHeading">Math</h2>
+                </div>
+                <div style=" display: flex; justify-content: center;">
+                    <img src="image/mathematics.png" style="width: 75px;height:75px ; ">
+                </div>
+
+
+                <div class="classes_subject ">
+                    <button class="class-btn_subject">Class 6</button>
+                    <button class="class-btn_subject">Class 7</button>
+
+                    <button class="class-btn_subject">Class 8</button>
+                    <button class="class-btn_subject">More <span>&#9662;</span></button>
+
+
+                </div>
+
+            </div>
+
+        </a>
+
+        <a href="cat-page1.html" style="text-decoration: none;" target="_blank">
+            <div class="service-card_subject">
+                <div>
+                    <h2 class="SubjectDivHeading">Chemistry</h2>
+                </div>
+                <div style=" display: flex; justify-content: center;">
+                    <img src="image/chemistry.png" style="width: 75px;height:75px ; ">
+                </div>
+
+
+                <div class="classes_subject ">
+                    <button class="class-btn_subject">Class 6</button>
+                    <button class="class-btn_subject">Class 7</button>
+
+                    <button class="class-btn_subject">Class 8</button>
+                    <button class="class-btn_subject">More <span>&#9662;</span></button>
+
+
+                </div>
+
+            </div>
+        </a>
+
+        <a href="cat-page1.html" style="text-decoration: none;" target="_blank">
+            <div class="service-card_subject">
+                <div>
+                    <h2 class="SubjectDivHeading">Physics</h2>
+                </div>
+                <div style=" display: flex; justify-content: center;">
+                    <img src="image/physics.png" style="width: 75px;height:75px ; ">
+                </div>
+
+
+                <div class="classes_subject ">
+                    <button class="class-btn_subject">Class 6</button>
+                    <button class="class-btn_subject">Class 7</button>
+
+                    <button class="class-btn_subject">Class 8</button>
+                    <button class="class-btn_subject">More <span>&#9662;</span></button>
+
+
+                </div>
+
+            </div>
+        </a>
+
+        <a href="cat-page1.html" style="text-decoration: none;" target="_blank">
+            <div class="service-card_subject">
+                <div>
+                    <h2 class="SubjectDivHeading">Biology</h2>
+                </div>
+                <div style=" display: flex; justify-content: center;">
+                    <img src="image/biology.png" style="width: 75px;height:75px ; ">
+                </div>
+
+
+                <div class="classes_subject ">
+                    <button class="class-btn_subject">Class 6</button>
+                    <button class="class-btn_subject">Class 7</button>
+
+                    <button class="class-btn_subject">Class 8</button>
+                    <button class="class-btn_subject">More <span>&#9662;</span></button>
+
+
+                </div>
+
+            </div>
+        </a>
+
+        <a href="cat-page1.html" style="text-decoration: none;" target="_blank">
+            <div class="service-card_subject">
+                <div>
+                    <h2 class="SubjectDivHeading">Geography</h2>
+                </div>
+                <div style=" display: flex; justify-content: center;">
+                    <img src="image/geo.png" style="width: 75px;height:75px ; ">
+                </div>
+
+
+                <div class="classes_subject ">
+                    <button class="class-btn_subject">Class 6</button>
+                    <button class="class-btn_subject">Class 7</button>
+
+                    <button class="class-btn_subject">Class 8</button>
+                    <button class="class-btn_subject">More <span>&#9662;</span></button>
+
+
+                </div>
+
+            </div>
+        </a>
+
+        <a href="cat-page1.html" style="text-decoration: none;" target="_blank">
+            <div class="service-card_subject">
+                <div>
+                    <h2 class="SubjectDivHeading">Civics</h2>
+                </div>
+                <div style=" display: flex; justify-content: center;">
+                    <img src="image/civics.png" style="width: 75px;height:75px ; ">
+                </div>
+
+
+                <div class="classes_subject ">
+                    <button class="class-btn_subject">Class 6</button>
+                    <button class="class-btn_subject">Class 7</button>
+
+                    <button class="class-btn_subject">Class 8</button>
+                    <button class="class-btn_subject">More <span>&#9662;</span></button>
+
+
+                </div>
+
+            </div>
+        </a>
+
+
+
+
+        <a href="cat-page1.html" style="text-decoration: none;" target="_blank">
+            <div class="service-card_subject">
+                <div>
+                    <h2 class="SubjectDivHeading">History</h2>
+                </div>
+                <div style=" display: flex; justify-content: center;">
+                    <img src="image/history.png" style="width: 75px;height:75px ; ">
+                </div>
+
+
+                <div class="classes_subject ">
+                    <button class="class-btn_subject">Class 6</button>
+                    <button class="class-btn_subject">Class 7</button>
+
+                    <button class="class-btn_subject">Class 8</button>
+                    <button class="class-btn_subject">More <span>&#9662;</span></button>
+
+
+                </div>
+
+            </div>
+        </a>
+
+
+
+        <a href="cat-page1.html" style="text-decoration: none;" target="_blank">
+            <div class="service-card_subject">
+                <div>
+                    <h2 class="SubjectDivHeading">IT</h2>
+                </div>
+                <div style=" display: flex; justify-content: center;">
+                    <img src="image/it.png" style="width: 75px;height:75px ; ">
+                </div>
+
+
+                <div class="classes_subject ">
+                    <button class="class-btn_subject">Class 6</button>
+                    <button class="class-btn_subject">Class 7</button>
+
+                    <button class="class-btn_subject">Class 8</button>
+                    <button class="class-btn_subject">More <span>&#9662;</span></button>
+
+
+                </div>
+
+            </div>
+        </a>
+    </div>
+    </br>
+
+
+    <!-- Google Ads -->
+
+
+
+    <br>
+
+    <div class="headingIndex">
+        <h2>Exam Preparation</h2>
+    </div>
+    </br>
+    <!-- Scrollable Section -->
+    <div class="scroll-container">
+        <button class="scroll-button left" onclick="scrollContent('left')">&#10094;</button>
+        <div class="services-wrapper">
+            <div class="services" id="services">
+                <!-- Repeat service cards -->
+                <a href="cat-page2.html" style="text-decoration: none;" target="_blank">
+                    <div class="service-card">
+                        <img src="image/5.png" alt="JEE MAIN Icon">
+                        <h3>JEE MAIN</h3>
+                        <p>More Category</p>
+                    </div>
+                </a>
+
+                <a href="cat-page2.html" style="text-decoration: none;" target="_blank">
+                    <div class="service-card">
+                        <img src="image/11.png" alt="JEE Advance Icon">
+                        <h3>JEE Advance</h3>
+                        <p>More Category</p>
+                    </div>
+                </a>
+
+
+                <a href="cat-page2.html" style="text-decoration: none;" target="_blank">
+                    <div class="service-card">
+                        <img src="image/6.png" alt="NEET Icon">
+                        <h3>NEET</h3>
+                        <p>More Category</p>
+                    </div>
+                </a>
+
+                <a href="cat-page3.html" style="text-decoration: none;" target="_blank">
+                    <div class="service-card">
+                        <img src="image/8.png" alt="SSC Icon">
+                        <h3>SSC</h3>
+                        <p>More Category</p>
+                    </div>
+                </a>
+
+                <a href="cat-page2.html" style="text-decoration: none;" target="_blank">
+                    <div class="service-card">
+                        <img src="image/7.png" alt="CUET Icon">
+                        <h3>CUET</h3>
+                        <p>More Category</p>
+                    </div>
+                </a>
+                <a href="cat-page2.html" style="text-decoration: none;" target="_blank">
+                    <div class="service-card">
+                        <img src="image/2.png" alt="RRB Group D Icon">
+                        <h3>RRB Group D</h3>
+                        <p>More Category</p>
+                    </div>
+                </a>
+                <a href="cat-page2.html" style="text-decoration: none;" target="_blank">
+                    <div class="service-card">
+                        <img src="image/4.png" alt="Web Design Icon" class="categoryIcon">
+                        <h3>NDA</h3>
+                        <p>More Category</p>
+                    </div>
+                </a>
+
+
+                <a href="cat-page2.html" style="text-decoration: none;" target="_blank">
+                    <div class="service-card">
+                        <img src="image/9.png" alt="Web Design Icon" class="categoryIcon">
+                        <h3>UPSC</h3>
+                        <p>More Category</p>
+                    </div>
+                </a>
+
+
+                <a href="cat-page2.html" style="text-decoration: none;" target="_blank">
+                    <div class="service-card">
+                        <img src="image/10.png" alt="Web Design Icon" class="categoryIcon">
+                        <h3>CLAT </h3>
+                        <p>More Category</p>
+                    </div>
+                </a>
+
+                <a href="cat-page2.html" style="text-decoration: none;" target="_blank">
+                    <div class="service-card">
+                        <img src="image/3.png" alt="Web Design Icon" class="categoryIcon">
+                        <h3>CTET </h3>
+                        <p>More Category</p>
+                    </div>
+                </a>
+
+                <a href="cat-page2.html" style="text-decoration: none;" target="_blank">
+                    <div class="service-card">
+                        <img src="image/3.png" alt="Web Design Icon" class="categoryIcon">
+                        <h3> State TET</h3>
+                        <p>More Category</p>
+                    </div>
+                </a>
+
+
+                <a href="cat-page2.html" style="text-decoration: none;" target="_blank">
+                    <div class="service-card">
+                        <img src="image/8.png" alt="Web Design Icon" class="categoryIcon">
+                        <h3>SPSC</h3>
+                        <p>More Category</p>
+                    </div>
+                </a>
+
+
+
+                <!-- Add more cards as needed -->
+            </div>
+
+        </div>
+        <button class="scroll-button right" onclick="scrollContent('right')">&#10095;</button>
+    </div>
+
+    <script>
+        const services = document.getElementById("services");
+        const scrollDistance = 320; // Distance to scroll (equal to card width + gap)
+
+        function scrollContent(direction) {
+            if (direction === "left") {
+                services.parentElement.scrollBy({ left: -scrollDistance, behavior: "smooth" });
+            } else if (direction === "right") {
+                services.parentElement.scrollBy({ left: scrollDistance, behavior: "smooth" });
+            }
+        }
+    </script>
+
+
+
+
+    <!-- 'google-ads -->
+
+    <br>
+    <div class="headingIndex">
+        <h2>UG And PG Courses</h2>
+    </div>
+    <br>
+
+    <!-- UG And PG Courses -->
+
+    <div class="scroll-container-last">
+        <!-- Grid Content -->
+        <div class="scroll-wrapper" id="scrollWrapper">
+            <a href="cat-page3.html" style="text-decoration: none;" target="_blank">
+                <div class="scroll-item">
+                    <div>
+                        <h3>B.Sc</h3>
+                    </div>
+                </div>
+            </a>
+            <a href="cat-page3.html" style="text-decoration: none;" target="_blank">
+                <div class="scroll-item">
+                    <div>
+                        <h3>B.Tech</h3>
+                    </div>
+                </div>
+            </a>
+
+            <a href="cat-page3.html" style="text-decoration: none;" target="_blank">
+                <div class="scroll-item">
+                    <div>
+                        <h3>BBA</h3>
+                    </div>
+                </div>
+            </a>
+
+            <a href="cat-page3.html" style="text-decoration: none;" target="_blank">
+
+                <div class="scroll-item">
+                    <div>
+                        <h3>BCA</h3>
+                    </div>
+                </div>
+            </a>
+
+            <a href="cat-page3.html" style="text-decoration: none;" target="_blank">
+
+                <div class="scroll-item">
+                    <div>
+                        <h3>B.Com</h3>
+                    </div>
+                </div>
+            </a>
+
+            <a href="cat-page3.html" style="text-decoration: none;" target="_blank">
+
+                <div class="scroll-item">
+                    <div>
+                        <h3>B.Ed</h3>
+                    </div>
+                </div>
+            </a>
+
+            <a href="cat-page3.html" style="text-decoration: none;" target="_blank">
+
+                <div class="scroll-item">
+                    <div>
+                        <h3>ITI</h3>
+                    </div>
+                </div>
+            </a>
+
+            <a href="cat-page3.html" style="text-decoration: none;" target="_blank">
+
+                <div class="scroll-item">
+                    <div>
+                        <h3>GTI</h3>
+                    </div>
+                </div>
+            </a>
+
+            <a href="cat-page3.html" style="text-decoration: none;" target="_blank">
+
+                <div class="scroll-item">
+                    <div>
+                        <h3>M.Sc</h3>
+                    </div>
+                </div>
+            </a>
+
+            <a href="cat-page3.html" style="text-decoration: none;" target="_blank">
+
+                <div class="scroll-item">
+                    <div>
+                        <h3>MBA</h3>
+                    </div>
+                </div>
+            </a>
+
+            <a href="cat-page3.html" style="text-decoration: none;" target="_blank">
+
+                <div class="scroll-item">
+                    <div>
+                        <h3>MCA</h3>
+                    </div>
+                </div>
+            </a>
+
+            <a href="cat-page3.html" style="text-decoration: none;" target="_blank">
+
+                <div class="scroll-item">
+                    <div>
+                        <h3>M.Tech</h3>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+
+
+
+    </br>
+
+
+
+    <br>
+
+
+
+
+
+
+    <!--- footer Secton Start -->
+
+
+    <footer class="footer">
+        <div class="FooterContainer">
+            <!-- Header -->
+            <div class="footerHeader">
+                <div class="logo"><img src="image/500-200 - png.png" alt="" width="190px" style="padding-left: 30px;">
+                </div>
+                <div class="nav">
+                    <div><a href="#">Home</a></div>
+                    <div><a href="#">About US</a></div>
+                    <div><a href="#">Services</a></div>
+                    <div><a href="#">Contact</a></div>
+                    <div><a href="#">More</a></div>
+                </div>
+            </div>
+
+            <!-- Content Section in Row Layout -->
+            <div class="content" style="width: 100%;">
+                <!-- Classes Section -->
+                <div class="content-section">
+                    <h3>Classes</h3>
+                    <ul>
+                        <li><a href="#">Class 6</a></li>
+                        <li><a href="#">Class 7</a></li>
+                        <li><a href="#">Class 8</a></li>
+                        <li><a href="#">Class 9</a></li>
+                        <li><a href="#">Class 10</a></li>
+                        <li><a href="#">Class 11</a></li>
+                        <li><a href="#">Class 12</a></li>
+                    </ul>
+                </div>
+
+                <!-- Board Section -->
+                <div class="content-section">
+                    <h3 style="text-align: center;">Board</h3>
+                    <ul>
+                        <li><a href="#">Uttar Pradesh</a></li>
+                        <li><a href="#">CBSE</a></li>
+                        <li><a href="#">IGCSE</a></li>
+                        <li><a href="#">Punjab</a></li>
+                        <li><a href="#">Gujarat</a></li>
+                        <li><a href="#">Bihar</a></li>
+                        <li><a href="#">Andhra Pradesh</a></li>
+                        <li><a href="#">Madhya Pradesh</a></li>
+                        <li><a href="#">Rajasthan</a></li>
+                        <li><a href="#">Jharkhand</a></li>
+                    </ul>
+                </div>
+
+                <!-- Exams Section -->
+                <div class="content-section">
+                    <h3>Exams</h3>
+                    <ul>
+                        <li><a href="#">JEE Main</a></li>
+                        <li><a href="#">JEE Advanced</a></li>
+                        <li><a href="#">NEET</a></li>
+                        <li><a href="#">CUET</a></li>
+                        <li><a href="#">NET</a></li>
+                        <li><a href="#">NDA</a></li>
+                        <li><a href="#">SAT</a></li>
+                        <li><a href="#">SSC</a></li>
+                    </ul>
+                </div>
+
+                <!-- UG Courses Section -->
+                <div class="content-section">
+                    <h3>UG Courses</h3>
+                    <ul>
+                        <li><a href="#">B.Sc (PCM)</a></li>
+                        <li><a href="#">B.Sc (ZBC)</a></li>
+                        <li><a href="#">B.Sc (Agriculture)</a></li>
+                        <li><a href="#">B.Sc (Computer Science)</a></li>
+                        <li><a href="#">B.Tech</a></li>
+                        <li><a href="#">BBA</a></li>
+                        <li><a href="#">BCA</a></li>
+                    </ul>
+                </div>
+
+                <!-- PG Courses Section -->
+                <div class="content-section">
+                    <h3>PG Courses</h3>
+                    <ul>
+                        <li><a href="#">M.Sc (Math)</a></li>
+                        <li><a href="#">M.Sc (Physics)</a></li>
+                        <li><a href="#">M.Sc (Chemistry)</a></li>
+                        <li><a href="#">M.Sc (Botany)</a></li>
+                        <li><a href="#">M.Sc (Zoology)</a></li>
+                        <li><a href="#">MBA (Finance)</a></li>
+                        <li><a href="#">MBA (HR)</a></li>
+                        <li><a href="#">MBA (Marketing)</a></li>
+                        <li><a href="#">MBA (Agriculture)</a></li>
+                        <li><a href="#">MBA (Hotel Management)</a></li>
+                        <li><a href="#">MCA</a></li>
+                        <li><a href="#">M.Tech</a></li>
+                    </ul>
+                </div>
+
+                <!-- Diploma Section -->
+                <div class="content-section">
+                    <h3>Diploma</h3>
+                    <ul>
+                        <li><a href="#">ITI</a></li>
+                        <li><a href="#">GTI</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footerHeader" style="flex-direction: column;">
+
+                <div class="nav">
+                    <div><a href="#">Home</a></div>
+                    <div><a href="#">About Us</a></div>
+                    <div><a href="#">Services</a></div>
+
+                </div>
+                <div style="background-color: #2B64A2; width: 100%; text-align: center;padding: 5px;">
+                    Edumathon © All Right Reserved. [Power Of Z Global Internet Pvt. Ltd.]
+                </div>
+            </div>
+        </div>
+
+        <div class="floating-icon"><i class="fas fa-flask"></i></div>
+        <div class="floating-icon"><i class="fas fa-cogs"></i></div>
+        <div class="floating-icon"><i class="fas fa-atom"></i></div>
+        <div class="floating-icon"><i class="fas fa-book-open"></i></div>
+        <div class="floating-icon"><i class="fas fa-microscope"></i></div>
+        <div class="floating-icon"><i class="fas fa-code"></i></div>
+    </footer>
+
+
+
+    <script src="{% static 'js/script.js' %}"></script>
+    <!-- Bootstrap js -->
+    <script src="{% static 'js/Bootstrap/js/jquery.slim.min.js' %}"></script>
+    <script src="{% static 'js/Bootstrap/js/popper.min.js' %}"></script>
+    <script src="{% static 'js/Bootstrap/js/jquery.slim.min.js' %}"></script>
+    <script src="{% static 'js/Bootstrap/js/bootstrap.min.js' %}"></script>
+
+
+
+
+
+
+</body>
+
+</html>

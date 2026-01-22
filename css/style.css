@@ -1,0 +1,416 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+    
+
+/* Dropdown Styles */
+.profile-dropdown {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    display: none; /* Initially hidden */
+    width: 150px;
+    text-align: left;
+
+}
+
+/* Removing hover effect and ensuring the items are stable */
+.profile-dropdown a {
+    text-decoration: none;
+    color: #2B64A2;
+    display: block;
+    padding: 10px;
+    font-size: 1rem;
+    background-color: transparent; /* No background color on hover */
+}
+
+/* No hover effect needed, making items stable */
+.profile-dropdown a:hover {
+    background-color: transparent; /* Remove background on hover */
+    color: hsl(213, 48%, 95%); /* Keep the text color the same */
+}
+
+/* Login Css */
+
+.open-popup-btn {
+    padding: 15px 30px;
+    font-size: 18px;
+    color: white;
+    background-color: #2B64A2;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.open-popup-btn:hover {
+    background-color: #2173C4;
+}
+
+/* Popup (Modal) container */
+.popup-container {
+    display: none; /* Initially hidden */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Login form inside the popup */
+.login-container {
+    width: 90%;
+    max-width: 800px;
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: row;
+}
+
+.login-box {
+    display: flex;
+    width: 100%;
+}
+
+.form-content, .welcome-content {
+    padding: 30px;
+    width: 50%;
+    position: relative;
+}
+
+.form-content {
+    background-color: #ffffff;
+}
+
+.welcome-content {
+    background: linear-gradient(135deg, #2173C4, #2B64A2);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.input-box {
+    margin-bottom: 15px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: #f0f0f0;
+    font-size: 16px;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.login-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2173C4;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.login-button:hover {
+    background-color: #2B64A2;
+}
+
+a {
+    color: #2173C4;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Close button for the popup */
+.close-btn {
+    position: absolute;
+    top: 15px;  /* Adjust for some padding from top */
+    right: 20px;
+    font-size: 24px;
+    color: #ffffff; /* Change color to black */
+    cursor: pointer;
+    font-weight: bold;
+    border: 1px solid #ffffff;
+    padding: 0px 10px ;
+    padding-bottom: 5px;
+    border-radius: 8px;
+
+}
+.close-btn1{
+    position: absolute;
+    top: 10px;  /* Adjust for some padding from top */
+    right: 20px;
+    font-size: 24px;
+    color: #ffffff; /* Change color to black */
+    cursor: pointer;
+    font-weight: bold;
+    border: 1px solid #ffffff;
+    padding: 2px 10px ;
+    padding-bottom: 5px;
+    border-radius: 8px;
+    display: none;
+
+}
+
+@media (max-width: 768px) {
+    .login-container {
+        flex-direction: column;
+    }
+    .form-content, .welcome-content {
+        width: 100%;
+        position: relative;
+
+    }
+    .welcome-content{
+        display: none;
+    }
+    .close-btn1{
+    position: absolute;
+    top: 10px;  /* Adjust for some padding from top */
+    right: 20px;
+    font-size: 24px;
+    color: #2B64A2; /* Change color to black */
+    cursor: pointer;
+    font-weight: bold;
+    border: 1px solid #2B64A2;
+    padding: 2px 10px ;
+    border-radius: 8px;
+    display: block;
+    }
+}
+@media (max-width: 450px) {
+    .login-container {
+        flex-direction: column;
+    }
+ 
+    .form-content, .welcome-content {
+        width: 100%;
+        position: relative;
+    }
+    .welcome-content{
+        display: none;
+    }
+    .close-btn1{
+    position: absolute;
+    top: 10px;  /* Adjust for some padding from top */
+    right: 20px;
+    font-size: 24px;
+    color: #2B64A2; /* Change color to black */
+    cursor: pointer;
+    font-weight: bold;
+    border: 1px solid #2B64A2;
+    padding: 2px 10px ;
+    border-radius: 8px;
+    display: block;
+    }
+  
+}
+
+/* Signup  */
+       /* Popup (Modal) container */
+       .popup-container {
+        display: none; /* Initially hidden */
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    }
+
+    /* Signup form inside the popup */
+    .signup-container {
+        width: 90%;
+        max-width: 800px;
+        background-color: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        display: flex;
+        flex-direction: row;
+    }
+
+    .signup-box {
+        display: flex;
+        width: 100%;
+    }
+
+    .form-content, .welcome-content {
+        padding: 30px;
+        width: 50%;
+        position: relative; /* Ensure the close button is positioned relative to this box */
+    }
+
+    .form-content {
+        background-color: #ffffff;
+    }
+
+    .welcome-content {
+        background: linear-gradient(135deg, #2B64A2, #2173C4);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    /* Close button position - move to the top left corner of the form */
+    /* .close-btn {
+        position: absolute;
+        top: 10px;  
+        right: 20px;
+        font-size: 24px;
+        color: #ffffff; 
+        cursor: pointer;
+        font-weight: bold;
+        border: 1px solid #ffffff;
+        padding: 2px 10px ;
+        padding-top: 3px;
+
+        border-radius: 8px;
+        
+    } */
+
+    /* Styling for form inputs */
+    .input-box {
+        margin-bottom: 15px;
+    }
+
+    .input-box input {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background-color: #f0f0f0;
+        font-size: 16px;
+    }
+
+    /* Styling for actions section */
+    .actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+
+    /* Signup Button */
+    .signup-button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background-color: #2B64A2;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    .signup-button:hover {
+        background-color: #2173C4;
+    }
+
+    /* Links */
+    a {
+        color: #2B64A2;
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+    .close-btn1{
+        display: none;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .signup-container {
+            flex-direction: column;
+        }
+        .form-content, .welcome-content {
+            width: 100%;
+            position: relative;
+
+        }
+        .welcome-content{
+            display: none;
+        }
+        .close-btn1{
+            position: absolute;
+        top: 10px;  /* Adjust for some padding from top */
+        right: 20px;
+        font-size: 24px;
+        color: #2B64A2; /* Change color to black */
+        cursor: pointer;
+        font-weight: bold;
+        border: 1px solid #2B64A2;
+        padding: 2px 10px ;
+        padding-bottom: 5px;
+        border-radius: 8px;
+        display: block;
+
+        }
+    }
+
+    @media (max-width: 450px) {
+        .signup-container {
+            flex-direction: column;
+        }
+        .form-content, .welcome-content {
+            width: 100%;
+            position: relative;
+
+        }
+        .welcome-content{
+            display: none;
+        }
+        .close-btn1{
+        position: absolute;
+        top: 10px;  /* Adjust for some padding from top */
+        right: 20px;
+        font-size: 24px;
+        color: #2B64A2; /* Change color to black */
+        cursor: pointer;
+        font-weight: bold;
+        border: 1px solid #2B64A2;
+        padding: 2px 10px ;
+        padding-bottom: 5px;
+        border-radius: 8px;
+        display: block;
+
+        }
+    }

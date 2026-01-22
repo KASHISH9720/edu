@@ -1,0 +1,223 @@
+/* Header CSS */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 5px 10px;
+    background-color:#2B64A2;
+    color: #fff;
+    position: relative;
+    border-radius: 0px 0px 8px 8px ;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #fff;
+    display: flex;
+    align-items: center;
+}
+
+.FullLogoImage{
+    width: 150px;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.hamburger div {
+    width: 30px;
+    height: 3px;
+    background-color: white;
+    border-radius: 5px;
+}
+
+/* Sidebar Styles */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -250px; /* Initially off-screen */
+    width: 250px;
+    height: 100%;
+    background-color: #2B64A2;
+    padding: 20px;
+    transition: right 0.3s ease-in-out;
+    text-align: center;
+    z-index: 1000;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: white;
+    background-color: #2B64A2;
+    border: 2px solid #FFFFFF;
+    font-size: 1.2rem;
+    padding: 10px 20px;
+    display: block;
+    margin: 10px 0;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.sidebar a:hover {
+    background-color: #FFFFFF;
+    color: #2B64A2;
+}
+
+.sidebar .close-btn {
+    font-size: 2rem;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    cursor: pointer;
+    font-weight: 700;
+    color: #FFFFFF;
+    
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.auth-buttons a {
+    text-decoration: none;
+
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+    
+
+    border: 3px solid #FFFFFF;
+    background-color: #2B64A2;
+    color: #FFFFFF;
+    font-weight: 600;
+    width: 105px;
+    text-align: center;
+}
+
+.auth-buttons a:hover {
+    color: #2B64A2;
+    background-color: #FFFFFF;
+   
+}
+
+.profile-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background-color: #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    margin-left: 20px;
+    border: 2px solid #FFFFFF;
+}
+
+.profile-icon img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
+/* Search Box Styles */
+.search-container {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 30px;
+    padding: 5px 15px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    width: 60%; /* Initially set width to 60% */
+    max-width: 400px; /* Set a max-width for larger screens */
+    justify-content: center;
+}
+
+.search-container input[type="text"] {
+    border: none;
+    outline: none;
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 25px;
+    width: 100%;
+}
+
+.search-container button {
+    background-color: #1e3c72;
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.search-container button:hover {
+    background-color: #2173C4;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header {
+        justify-content: space-between;
+        align-items: center;
+       gap: 8px;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .auth-buttons {
+        display: none;
+    }
+
+    .profile-icon {
+        display: none;
+        
+    }
+
+    /* Center search box and reduce size on mobile */
+    .search-container {
+        width: 80%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.3rem;
+    }
+
+    .search-container {
+        width: 80%;
+        max-width: 250px;
+    }
+
+    .search-container input[type="text"] {
+        font-size: 0.9rem;
+        padding: 8px;
+    }
+
+    .hamburger div {
+        width: 25px;
+        height: 3px;
+    }
+    .logo span{
+        display: none;
+    }
+}

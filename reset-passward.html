@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edumathon</title>
+  <meta name="description" content="Free Web tutorials">
+  <meta name="keywords" content="HTML, CSS, JavaScript">
+  <meta name="author" content="Kashish Rajput">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+
+    }
+
+
+    button {
+      display: block;
+      margin: 50px auto;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+
+    }
+
+
+    button:hover {
+      background-color: #c8d3de;
+    }
+
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      justify-content: center;
+      align-items: center;
+      background-color: aliceblue;
+      background-image: url(image/reset.jpg);
+
+    }
+
+    .modal-content {
+      background-image: url(image/reset.jpg);
+      background-size: cover;
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      color: white;
+      /* Text color for better readability */
+    }
+
+    .modal-content h2 {
+      margin-bottom: 20px;
+    }
+
+    .modal-content label {
+      display: block;
+      text-align: left;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .modal-content button {
+      background-color: #28a745;
+      color: #fff;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .modal-content button:hover {
+      background-color: #218838;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: -10px;
+      margin-bottom: 15px;
+      display: none;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 20px;
+      cursor: pointer;
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+  <button id="resetBtn">Reset Password</button>
+
+  <div id="resetModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <form id="resetForm">
+        <h2>Reset Password</h2>
+        <label for="currentEmail">Current Email</label>
+        <input type="email" id="currentEmail" name="currentEmail" placeholder="Enter your current email" required>
+
+        <label for="newPassword">New Password</label>
+        <input type="password" id="newPassword" name="newPassword" placeholder="Enter new password" required>
+
+        <label for="confirmPassword">Confirm New Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm new password" required>
+        <p class="error" id="errorMessage">Passwords do not match. Please try again.</p>
+
+        <button type="submit">Reset Password</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Get modal and button elements
+    const resetBtn = document.getElementById("resetBtn");
+    const resetModal = document.getElementById("resetModal");
+    const closeModal = document.querySelector(".close");
+    const resetForm = document.getElementById("resetForm");
+    const newPassword = document.getElementById("newPassword");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const errorMessage = document.getElementById("errorMessage");
+
+    // Show modal on button click
+    resetBtn.addEventListener("click", () => {
+      resetModal.style.display = "flex";
+    });
+
+    // Close modal on close button click
+    closeModal.addEventListener("click", () => {
+      resetModal.style.display = "none";
+    });
+
+    // Close modal if clicked outside the modal content
+    window.addEventListener("click", (event) => {
+      if (event.target === resetModal) {
+        resetModal.style.display = "none";
+      }
+    });
+
+    // Validate password match on form submission
+    resetForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (newPassword.value !== confirmPassword.value) {
+        errorMessage.style.display = "block";
+      } else {
+        errorMessage.style.display = "none";
+        alert("Password reset successfully!");
+        resetModal.style.display = "none";
+        resetForm.reset();
+      }
+    });
+  </script>
+</body>
+
+</html>

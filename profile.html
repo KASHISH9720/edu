@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edumathon</title>
+  <meta name="description" content="Free Web tutorials">
+  <meta name="keywords" content="HTML, CSS, JavaScript">
+  <meta name="author" content="Kashish Rajput">
+
+
+  <style>
+    .form-container {
+      width: 100%;
+      padding: 30px;
+       background-color: #d1dde8; 
+    }
+    
+    /* Profile Picture Section */
+    .profile-pic-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 3px solid #2B64A2;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .profile-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-upload-btn {
+      background-color: #2B64A2;
+      color: white;
+      border: none;
+      padding: 5px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    /* Form Fields */
+    .form-fields input,
+    .form-fields textarea {
+      border: 1px solid #124a82;
+      border-radius: 5px;
+      padding: 10px;
+      width: 100%;
+      margin-bottom: 15px;
+    }
+
+    /* Disabled Input Styling */
+    .form-fields input:disabled,
+    .form-fields textarea:disabled {
+      background-color: #eeeff1;
+      cursor: not-allowed;
+    }
+
+    /* Buttons Section */
+    .button-container {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn {
+      border-radius: 8px;
+      padding: 5px 20px;
+      width: 100px;
+    }
+
+    /* Custom Cursor for Disabled Fields */
+    .form-fields input:disabled:hover,
+    .form-fields textarea:disabled:hover {
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body>
+
+  <br>
+  <div class="form-container">
+    <div class="button-container">
+      <button type="button" id="editBtn" class="btn " style="background-color: #125399; color: #f4f2f2;">Edit</button>
+      <button type="submit" id="saveBtn" class="btn btn-success" disabled>Save</button>
+    </div>
+    <br>
+
+    <form id="editableForm" onsubmit="return validateForm()">
+      <div class="row">
+        <!-- Left Section -->
+        <div class="col-md-4">
+          <div class="profile-pic-container">
+            <div class="profile-pic" id="profilePicContainer">
+              <img id="profilePreview" src="image/1.jpg" alt="Profile Picture">
+            </div>
+            <input type="file" id="profilePicture" class="d-none" accept="image/*" disabled>
+            <button type="button" id="profileUploadBtn" class="profile-upload-btn" disabled>Upload Picture</button>
+          </div>
+          <div class="form-fields">
+            <input type="text" id="name" class="form-control" placeholder="Name" required disabled>
+            <input type="text" id="class" class="form-control" placeholder="Class Name" required disabled>
+          </div>
+        </div>
+
+        <!-- Right Section -->
+        <div class="col-md-8">
+          <div class="form-fields">
+            <input type="email" id="email" class="form-control" placeholder="Email" required disabled>
+            <input type="number" id="phone" class="form-control" placeholder="Mobile" required disabled>
+            <textarea id="address" class="form-control" placeholder="Address" rows="4" disabled></textarea>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  <br>
+  <br>
+
+
+</body>
+
+</html>
